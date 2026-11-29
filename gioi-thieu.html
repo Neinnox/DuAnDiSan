@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu dự án — Bản đồ Di sản 3 Miền Việt Nam</title>
+  <link rel="stylesheet" href="layout.css">
+  <!-- Đợt KTTX2 (bản nền): comment dòng dưới lại. Đợt KTTX3 (nâng cấp): mở dòng dưới ra -->
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <!-- Header đồng bộ với toàn bộ website -->
+  <header class="dau-trang">
+    <h1>BẢN ĐỒ DI SẢN 3 MIỀN VIỆT NAM</h1>
+    <p class="phu-de">Thông tin dự án Tin học 12 &bull; Phân công nhóm &amp; Nguồn tư liệu</p>
+  </header>
+
+  <main class="khung-chinh">
+    <!-- Thanh đường dẫn & nút quay lại trang chủ -->
+    <nav class="duong-dan" aria-label="Đường dẫn trang">
+      <div>
+        <a href="index.html">Trang chủ</a> &rsaquo; <strong>Giới thiệu dự án</strong>
+      </div>
+      <a href="index.html" class="nut-quay-lai">Quay lại bản đồ</a>
+    </nav>
+
+    <!-- Khung nội dung giới thiệu dùng chung phong cách .chi-tiet-disan -->
+    <article class="chi-tiet-disan">
+      <div class="dau-disan">
+        <span class="nhan-disan">Dự án Tin học 12 &bull; KTTX2 &amp; KTTX3</span>
+        <h2>Giới thiệu trang web Bản đồ Di sản 3 Miền Việt Nam</h2>
+      </div>
+
+      <!-- Mục 1: Mục tiêu & Tổng quan -->
+      <section class="phan-muc">
+        <h3>1. Mục tiêu &amp; Ý tưởng thực hiện</h3>
+        <p>Trang web được xây dựng nhằm giới thiệu các di sản văn hóa, lịch sử và thiên nhiên tiêu biểu dọc theo ba miền Bắc – Trung – Nam của Việt Nam thông qua trải nghiệm tương tác trực quan ngay trên bản đồ 34 tỉnh, thành mới.</p>
+        <p>Toàn bộ dự án sử dụng <strong>100% HTML5 và CSS3 thuần</strong> (không dùng JavaScript), chia làm 2 giai đoạn đánh giá: bản nền tĩnh (<strong>KTTX2</strong> với <code>layout.css</code>) và bản nâng cấp tương tác (<strong>KTTX3</strong> với <code>effects.css</code>).</p>
+      </section>
+
+      <!-- Mục 2: Điểm nhấn kỹ thuật -->
+      <section class="phan-muc">
+        <h3>2. Kỹ thuật HTML &amp; CSS áp dụng</h3>
+        <ul class="danh-sach-dac-sac">
+          <li><strong>Kiến trúc 3 tầng (19 trang HTML):</strong> Trang chủ bản đồ tương tác (Tầng 1) &rarr; 6 trang trung gian tỉnh (Tầng 2) &rarr; 12 trang chi tiết di sản theo khung mẫu chuẩn (Tầng 3).</li>
+          <li><strong>Bản đồ SVG 34 tỉnh/thành sau sáp nhập:</strong> Nhúng trực tiếp vào HTML, xóa đường ranh giới cũ ở 23 cụm sáp nhập bằng <code>&lt;defs&gt;</code>/<code>&lt;use&gt;</code> và bổ sung đầy đủ quần đảo Hoàng Sa, Trường Sa.</li>
+          <li><strong>Tương tác không cần JavaScript:</strong> Kết hợp bộ chọn hiện đại <code>:has()</code>, thẻ HTML5 <code>&lt;details&gt;</code> cho menu chọn nhanh, bộ lọc 3 miền bằng <code>&lt;input type="radio"&gt;</code> và slideshow 5 ảnh bằng <code>@keyframes</code>.</li>
+          <li><strong>Phân tách trạng thái bản đồ:</strong> 6 tỉnh trọng điểm dẫn tới trang di sản, 2 quần đảo hiển thị thông tin chủ quyền, 28 tỉnh nền hiển thị thông báo đang cập nhật.</li>
+        </ul>
+      </section>
+
+      <!-- Mục 3: Thành viên & Phân công (Nhóm 9 - Chủ đề Di sản) -->
+      <section class="phan-muc">
+        <h3>3. Thành viên Nhóm 9 &amp; Phân công nhiệm vụ</h3>
+        <table class="bang-thong-tin">
+          <tbody>
+            <tr>
+              <th>Nhóm / Chủ đề</th>
+              <td>Nhóm 9 &bull; Chủ đề: Di sản (5 thành viên)</td>
+            </tr>
+            <tr>
+              <th>Nguyễn Bảo Gia An <em>(Nhóm trưởng)</em></th>
+              <td>Thiết kế khung bố cục chung, bản đồ SVG &amp; tổng hợp hoàn thiện trang web</td>
+            </tr>
+            <tr>
+              <th>Nguyễn Đặng Gia Huy <em>(Thành viên)</em></th>
+              <td>Biên tập HTML 3 di sản, tìm hình ảnh &amp; kiểm tra nội dung</td>
+            </tr>
+            <tr>
+              <th>Lê Gia Thoại <em>(Thành viên)</em></th>
+              <td>Biên tập HTML 3 di sản, tìm hình ảnh &amp; kiểm tra nội dung</td>
+            </tr>
+            <tr>
+              <th>Bùi Hưu Trọng <em>(Thành viên)</em></th>
+              <td>Biên tập HTML 3 di sản, tìm hình ảnh &amp; kiểm tra nội dung</td>
+            </tr>
+            <tr>
+              <th>Lê Hoàng Nhựt Tiến <em>(Thành viên)</em></th>
+              <td>Biên tập HTML 3 di sản, tìm hình ảnh &amp; kiểm tra nội dung</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Mục 4: Nguồn tư liệu & Tài nguyên -->
+      <section class="phan-muc">
+        <h3>4. Nguồn dữ liệu &amp; Tư liệu tham khảo</h3>
+        <ul class="danh-sach-dac-sac">
+          <li><strong>Địa giới hành chính 34 tỉnh, thành:</strong> Tổng hợp theo Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh.</li>
+          <li><strong>Bản đồ vector SVG nền:</strong> SimpleMaps (giấy phép sử dụng miễn phí), đã biên tập gộp 23 cụm sáp nhập và bổ sung hai quần đảo Hoàng Sa, Trường Sa.</li>
+          <li><strong>Thông tin &amp; tư liệu di sản:</strong> Tham khảo từ cổng thông tin UNESCO và Cục Di sản Văn hóa Việt Nam.</li>
+        </ul>
+      </section>
+
+      <nav class="dieu-huong-disan" aria-label="Điều hướng">
+        <a href="index.html" class="nut-quay-lai">Quay lại trang chủ</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="chan-trang">
+    <p>Dự án Tin học 12 &mdash; Bản đồ Di sản 3 Miền Việt Nam &bull; <a href="gioi-thieu.html">Giới thiệu dự án</a></p>
+    <p>Bản đồ 34 tỉnh/thành theo Nghị quyết 202/2025/QH15 &bull; Tư liệu tham khảo: UNESCO &amp; Cục Di sản Văn hóa</p>
+  </footer>
+</body>
+</html>

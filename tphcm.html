@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP. Hồ Chí Minh — Bản đồ Di sản 3 Miền Việt Nam</title>
+  <link rel="stylesheet" href="layout.css">
+  <!-- Đợt KTTX2 (bản nền): comment dòng dưới lại. Đợt KTTX3 (nâng cấp): mở dòng dưới ra -->
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <!-- Header đồng bộ với trang chủ -->
+  <header class="dau-trang">
+    <h1>BẢN ĐỒ DI SẢN 3 MIỀN VIỆT NAM</h1>
+    <p class="phu-de">Khám phá 2 di sản tiêu biểu của TP. Hồ Chí Minh</p>
+  </header>
+
+  <main class="khung-chinh">
+    <!-- Thanh đường dẫn vị trí trang và nút quay lại bản đồ -->
+    <nav class="duong-dan" aria-label="Đường dẫn trang">
+      <div>
+        <a href="index.html">Trang chủ</a> &rsaquo; <strong>TP. Hồ Chí Minh</strong>
+      </div>
+      <a href="index.html" class="nut-quay-lai">Quay lại bản đồ</a>
+    </nav>
+
+    <!-- Phần giới thiệu ngắn về văn hóa và địa giới tỉnh/thành -->
+    <section class="gioi-thieu-tinh">
+      <span class="nhan-mien">Miền Nam</span>
+      <h2>TP. Hồ Chí Minh</h2>
+      <p>Đô thị đặc biệt phía Nam được mở rộng từ TP. Hồ Chí Minh, tỉnh Bình Dương và tỉnh Bà Rịa - Vũng Tàu cũ theo Nghị quyết 202/2025/QH15. Vùng đất năng động này lưu giữ nhiều địa chỉ đỏ lịch sử từ đất thép vùng ven đến hải đảo tiền tiêu.</p>
+    </section>
+
+    <!-- Lưới 2 thẻ (Card) lớn để chọn 1 trong 2 di sản chi tiết -->
+    <section class="luoi-disan" aria-label="Danh sách di sản của TP. Hồ Chí Minh">
+      <a href="tphcm-disan1.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/tphcm/disan1.jpg" alt="Địa đạo Củ Chi">
+        </div>
+        <span class="nhan-disan">Di tích Quốc gia đặc biệt</span>
+        <h3>Địa đạo Củ Chi</h3>
+        <p>Hệ thống đường hầm phòng thủ dài hơn 200 km trong lòng đất thép, biểu tượng cho ý chí sáng tạo và kiên cường trong kháng chiến.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+
+      <a href="tphcm-disan2.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/tphcm/disan2.jpg" alt="Di tích Nhà tù Côn Đảo">
+        </div>
+        <span class="nhan-disan">Di tích Quốc gia đặc biệt</span>
+        <h3>Di tích Nhà tù Côn Đảo</h3>
+        <p>Quần thể di tích lịch sử cách mạng ngoài khơi biển Đông, nơi tưởng niệm các chiến sĩ yêu nước và anh hùng dân tộc qua nhiều thế hệ.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer chuẩn hóa dùng chung cho tất cả 19 trang HTML -->
+  <footer class="chan-trang">
+    <p>Dự án Tin học 12 &mdash; Bản đồ Di sản 3 Miền Việt Nam &bull; <a href="gioi-thieu.html">Giới thiệu dự án</a></p>
+    <p>Bản đồ 34 tỉnh/thành theo Nghị quyết 202/2025/QH15 &bull; Tư liệu tham khảo: UNESCO &amp; Cục Di sản Văn hóa</p>
+  </footer>
+</body>
+</html>

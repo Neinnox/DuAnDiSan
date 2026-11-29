@@ -1,0 +1,19 @@
+# File rác của hệ điều hành (Linux / Windows / macOS)
+*~
+.directory
+.Trash-*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Cấu hình trình soạn thảo / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# File tạm, bản sao lưu & log
+*.tmp
+*.bak
+*.log
+__pycache__/

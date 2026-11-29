@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- =========================================================================
+       HƯỚNG DẪN KHI ĐIỀN NỘI DUNG TỪ FILE MẪU NÀY:
+       1. Lưu thành file mới theo đúng tên quy ước: [tentinh]-disan1.html hoặc -disan2.html
+          (viết thường, không dấu tiếng Việt, không khoảng trắng).
+       2. Chỉ sửa phần chữ [mẫu] và đường dẫn tại các vị trí có ghi chú "ĐIỀN ...".
+       3. Không xóa thẻ đóng/mở HTML, không đổi tên class/id, không sửa <footer>.
+       4. Không tự chèn style="...", <center> hay spam thẻ <br> để căn chỉnh.
+       ========================================================================= -->
+  <title>[Tên Di sản] — Bản đồ Di sản 3 Miền Việt Nam</title>
+  <link rel="stylesheet" href="layout.css">
+  <!-- Đợt KTTX2 (bản nền): comment dòng dưới lại. Đợt KTTX3 (nâng cấp): mở dòng dưới ra -->
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <!-- Header đồng bộ với trang chủ và trang tỉnh -->
+  <header class="dau-trang">
+    <h1>BẢN ĐỒ DI SẢN 3 MIỀN VIỆT NAM</h1>
+    <!-- ĐIỀN TÊN TỈNH VÀ TÊN DI SẢN -->
+    <p class="phu-de">[Tên Tỉnh/Thành] &bull; [Tên Di sản]</p>
+  </header>
+
+  <main class="khung-chinh">
+    <!-- Thanh đường dẫn 3 tầng: Trang chủ > Tên Tỉnh > Tên Di sản -->
+    <nav class="duong-dan" aria-label="Đường dẫn trang">
+      <div>
+        <a href="index.html">Trang chủ</a> &rsaquo;
+        <!-- ĐIỀN LINK & TÊN TỈNH (VD: href="hanoi.html" -> TP. Hà Nội) -->
+        <a href="hanoi.html">[Tên Tỉnh/Thành]</a> &rsaquo;
+        <strong>[Tên Di sản]</strong>
+      </div>
+      <!-- ĐIỀN LINK TRANG TỈNH -->
+      <a href="hanoi.html" class="nut-quay-lai">Quay lại trang tỉnh</a>
+    </nav>
+
+    <!-- Khung nội dung chi tiết di sản -->
+    <article class="chi-tiet-disan">
+      <!-- Nhãn phân loại & tiêu đề chính -->
+      <div class="dau-disan">
+        <!-- ĐIỀN PHÂN LOẠI (VD: Di sản Văn hóa Thế giới UNESCO / Di tích Quốc gia đặc biệt) -->
+        <span class="nhan-disan">[Loại hình / Danh hiệu di sản]</span>
+        <!-- ĐIỀN TÊN DI SẢN -->
+        <h2>[Tên Di sản Tiêu biểu]</h2>
+      </div>
+
+      <!-- Banner ảnh đại diện tỉ lệ 16:9 -->
+      <div class="khung-anh-cho">
+        <!-- Khi có ảnh thật, xóa khối .anh-tam và dùng:
+             <img src="images/tentinh/ten-anh-banner.jpg" alt="Mô tả ảnh di sản"> -->
+        <div class="anh-tam">
+          <strong>Banner ảnh: [Tên Di sản]</strong>
+          <span>[Khung chờ ảnh 16:9 &bull; images/tentinh/banner.jpg]</span>
+        </div>
+      </div>
+
+      <!-- Lưới 2 cột: Tổng quan bên trái (62%) + Bảng thông tin nhanh bên phải (38%) -->
+      <div class="luoi-tong-quan">
+        <section class="phan-muc">
+          <h3>1. Tổng quan &amp; Giá trị lịch sử</h3>
+          <!-- ĐIỀN ĐOẠN 1 -->
+          <p>[Đoạn 1: Giới thiệu khái quát vị trí địa lý, thời điểm hình thành và bối cảnh lịch sử gắn với di sản (khoảng 3–4 câu).]</p>
+          <!-- ĐIỀN ĐOẠN 2 -->
+          <p>[Đoạn 2: Nêu giá trị nổi bật về kiến trúc, nghệ thuật hoặc thiên nhiên khiến di sản được UNESCO / Nhà nước công nhận (khoảng 3–4 câu).]</p>
+        </section>
+
+        <aside class="khung-thong-tin-nhanh" aria-label="Thông tin nhanh">
+          <h3>Thông tin nhanh</h3>
+          <!-- ĐIỀN BẢNG THÔNG TIN NHANH -->
+          <table class="bang-thong-tin">
+            <tbody>
+              <tr>
+                <th>Địa điểm</th>
+                <td>[Quận/Huyện, Tỉnh/Thành]</td>
+              </tr>
+              <tr>
+                <th>Loại hình</th>
+                <td>[Vật thể / Thiên nhiên / Phi vật thể]</td>
+              </tr>
+              <tr>
+                <th>Năm công nhận</th>
+                <td>[Năm ghi danh UNESCO / Quốc gia]</td>
+              </tr>
+              <tr>
+                <th>Mùa đẹp nhất</th>
+                <td>[Thời điểm tham quan phù hợp]</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+
+      <!-- Hộp trích dẫn điểm nhấn (tạo nhịp ngắt chữ giữa bài) -->
+      <blockquote class="trich-dan-disan">
+        <!-- ĐIỀN CÂU ĐIỂM NHẤN / BẠN CÓ BIẾT -->
+        <strong>Điểm nhấn văn hóa:</strong> &ldquo;[Viết 1–2 câu ngắn đắt giá hoặc một thông tin thú vị nhất giúp người đọc nhớ ngay về di sản này.]&rdquo;
+      </blockquote>
+
+      <!-- Phần 2: Danh sách các nét đặc sắc (<ul>) -->
+      <section class="phan-muc">
+        <h3>2. Những nét đặc sắc tiêu biểu</h3>
+        <!-- ĐIỀN 4 NÉT ĐẶC SẮC -->
+        <ul class="danh-sach-dac-sac">
+          <li><strong>[Điểm nổi bật 1]:</strong> [Mô tả ngắn gọn về hạng mục kiến trúc, cảnh quan hoặc loại hình nghệ thuật thứ nhất.]</li>
+          <li><strong>[Điểm nổi bật 2]:</strong> [Mô tả ngắn gọn về giá trị lịch sử, hiện vật hoặc lễ hội tiêu biểu thứ hai.]</li>
+          <li><strong>[Điểm nổi bật 3]:</strong> [Mô tả ngắn gọn về nét độc đáo trong vật liệu, kỹ thuật hoặc bản sắc địa phương thứ ba.]</li>
+          <li><strong>[Điểm nổi bật 4]:</strong> [Mô tả ngắn gọn về công tác bảo tồn hoặc trải nghiệm tham quan nổi bật thứ tư.]</li>
+        </ul>
+      </section>
+
+      <!-- Phần 3: Thư viện 3 ảnh minh họa (<figure> & <figcaption>) -->
+      <section class="phan-muc">
+        <h3>3. Thư viện ảnh minh họa</h3>
+        <div class="thu-vien-anh">
+          <figure class="khung-figure">
+            <div class="khung-anh-cho">
+              <!-- Khi có ảnh thật, thay .anh-tam bằng: <img src="images/tentinh/anh1.jpg" alt="..."> -->
+              <div class="anh-tam">
+                <strong>Ảnh minh họa 1</strong>
+                <span>[16:9 &bull; anh1.jpg]</span>
+              </div>
+            </div>
+            <!-- ĐIỀN CHÚ THÍCH ẢNH 1 -->
+            <figcaption>[Chú thích ngắn gọn cho ảnh 1]</figcaption>
+          </figure>
+
+          <figure class="khung-figure">
+            <div class="khung-anh-cho">
+              <!-- Khi có ảnh thật, thay .anh-tam bằng: <img src="images/tentinh/anh2.jpg" alt="..."> -->
+              <div class="anh-tam mau-trung">
+                <strong>Ảnh minh họa 2</strong>
+                <span>[16:9 &bull; anh2.jpg]</span>
+              </div>
+            </div>
+            <!-- ĐIỀN CHÚ THÍCH ẢNH 2 -->
+            <figcaption>[Chú thích ngắn gọn cho ảnh 2]</figcaption>
+          </figure>
+
+          <figure class="khung-figure">
+            <div class="khung-anh-cho">
+              <!-- Khi có ảnh thật, thay .anh-tam bằng: <img src="images/tentinh/anh3.jpg" alt="..."> -->
+              <div class="anh-tam mau-nam">
+                <strong>Ảnh minh họa 3</strong>
+                <span>[16:9 &bull; anh3.jpg]</span>
+              </div>
+            </div>
+            <!-- ĐIỀN CHÚ THÍCH ẢNH 3 -->
+            <figcaption>[Chú thích ngắn gọn cho ảnh 3]</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Phần 4: Gợi ý trải nghiệm & lưu ý tham quan -->
+      <section class="phan-muc goi-y-tham-quan">
+        <h3>4. Gợi ý trải nghiệm &amp; Lưu ý tham quan</h3>
+        <!-- ĐIỀN 2-3 GỢI Ý THỰC TẾ -->
+        <ul class="danh-sach-dac-sac">
+          <li><strong>Hoạt động nên thử:</strong> [Gợi ý trải nghiệm thực tế đặc trưng tại di sản (VD: xem trình diễn, đi thuyền, tham quan bảo tàng...).]</li>
+          <li><strong>Lưu ý bảo tồn:</strong> [Nhắc nhở ngắn về trang phục, giữ gìn vệ sinh và tôn trọng quy định tại khu di tích.]</li>
+        </ul>
+      </section>
+
+      <!-- Cụm nút điều hướng cuối trang: quay lại trang tỉnh hoặc xem tiếp di sản còn lại -->
+      <nav class="dieu-huong-disan" aria-label="Điều hướng di sản">
+        <!-- ĐIỀN LINK TRANG TỈNH -->
+        <a href="hanoi.html" class="nut-quay-lai">Quay lại trang tỉnh</a>
+        <!-- ĐIỀN LINK VÀ TÊN DI SẢN CÒN LẠI CỦA TỈNH -->
+        <a href="hanoi-disan2.html" class="nut-tiep-theo">Xem di sản còn lại: [Tên Di sản 2]</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- Footer chuẩn hóa dùng chung cho tất cả 19 trang HTML (KHÔNG SỬA PHẦN NÀY) -->
+  <footer class="chan-trang">
+    <p>Dự án Tin học 12 &mdash; Bản đồ Di sản 3 Miền Việt Nam &bull; <a href="gioi-thieu.html">Giới thiệu dự án</a></p>
+    <p>Bản đồ 34 tỉnh/thành theo Nghị quyết 202/2025/QH15 &bull; Tư liệu tham khảo: UNESCO &amp; Cục Di sản Văn hóa</p>
+  </footer>
+</body>
+</html>

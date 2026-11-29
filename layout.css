@@ -1,0 +1,830 @@
+/* ==========================================================================
+   layout.css — BẢN NỀN KTTX2 (Bố cục, màu sắc, font chữ, tỉ lệ ảnh)
+   Lưu ý: File này chạy độc lập ở KTTX2 (khi tắt effects.css) để trang web
+   đứng khung ngay ngắn, không bị tràn ảnh hay lộ khung thông báo ẩn.
+   ========================================================================== */
+
+/* Biến CSS dùng chung để dễ đổi đồng bộ bảng màu Cổ điển - Văn hóa */
+:root {
+  --nen-bao: #E8DDD0;         /* Kem trầm ấm: làm nền viền ngoài ôm lấy khung giấy nội dung */
+  --nen-chinh: #FAF6F0;       /* Kem ngà: màu nền dịu mắt của khung giấy nội dung */
+  --nen-phu: #F2E9DC;         /* Kem đậm: nền nút, nền thẻ thông báo */
+  --chu-chinh: #2C1E16;       /* Nâu đen: màu chữ chính dễ đọc hơn đen tuyền */
+  --chu-mo: #5E4B3E;          /* Nâu nhạt: chữ phụ, chú thích */
+  --do-son: #9E2A2B;          /* Đỏ son: màu nhấn tiêu đề, tỉnh khi hover */
+  --vang-dong: #C99700;       /* Vàng đồng: viền nhấn trang trọng */
+  --tinh-co-disan: #DFBE99;   /* Màu nền mặc định cho 6 tỉnh có nội dung */
+  --tinh-nen: #EAE0D5;        /* Màu nền nhạt cho 28 tỉnh chưa cập nhật */
+  --tinh-nen-hover: #D8CCBE;  /* Màu trầm nhẹ khi lia vào 28 tỉnh nền */
+  --vien-nhat: #E2D5C3;       /* Đường kẻ phân cách nhẹ */
+}
+
+/* Reset lề mặc định của trình duyệt và tính kích thước cả viền (border-box) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Flexbox dọc trên body giúp đẩy footer luôn nằm sát đáy trang + họa tiết nền chấm mờ ở 2 bên lề */
+body {
+  background-color: var(--nen-bao);
+  background-image: radial-gradient(rgba(158, 42, 43, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--chu-chinh);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- HEADER (PHẦN ĐẦU TRANG) ---------- */
+.dau-trang {
+  background-color: var(--do-son);
+  color: var(--nen-chinh);
+  text-align: center;
+  padding: 18px 20px 14px;
+  border-bottom: 4px solid var(--vang-dong);
+}
+
+.dau-trang h1 {
+  font-family: Georgia, "Times New Roman", serif; /* Font có chân tạo cảm giác cổ điển */
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.phu-de {
+  font-size: 0.95rem;
+  color: #F6EAD8;
+}
+
+/* ---------- KHUNG NỘI DUNG CHÍNH (KHUNG GIẤY KEM NGÀ Ở GIỮA) ---------- */
+.khung-chinh {
+  width: min(92vw, 1440px); /* Tự co giãn 92% màn hình, tối đa 1440px để đỡ trống 2 bên trên màn hình lớn */
+  margin: 0 auto;           /* Căn giữa trang */
+  padding: 20px 34px 28px;
+  flex: 1;                  /* Giãn kín khoảng trống giữa header và footer */
+  background-color: var(--nen-chinh);
+  border-left: 1px solid var(--vien-nhat);
+  border-right: 1px solid var(--vien-nhat);
+  box-shadow: 0 0 32px rgba(44, 30, 22, 0.08);
+}
+
+/* ---------- THANH ĐIỀU KHIỂN (MENU TRÁI + BỘ LỌC PHẢI) ---------- */
+.thanh-dieu-khien {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* Đặt position: relative làm gốc tọa độ cho hộp menu xổ xuống bên dưới */
+.menu-nhanh {
+  position: relative;
+}
+
+/* Nút bấm của thẻ <summary> trong menu <details> */
+.nut-menu {
+  list-style: none; /* Ẩn dấu tam giác mặc định của <summary> trên Firefox/chuẩn */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--nen-phu);
+  color: var(--chu-chinh);
+  border: 1.5px solid var(--vang-dong);
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Ẩn dấu tam giác mặc định của <summary> trên Chrome/Edge/Safari */
+.nut-menu::-webkit-details-marker {
+  display: none;
+}
+
+.nut-menu:hover {
+  background-color: #EADBC5;
+  color: var(--do-son);
+}
+
+/* Mũi tên tam giác xổ xuống của nút Menu (tạo bằng CSS để phóng cân xứng và xoay khi mở) */
+.nut-menu::after {
+  content: "\25BE";
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+/* Hộp danh sách 6 tỉnh xổ xuống: dùng position: absolute để đè nhẹ lên góc trái, không đẩy bản đồ tụt xuống */
+.hop-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20; /* Nổi lên trên lớp bản đồ SVG */
+  width: 260px;
+  background-color: var(--nen-chinh);
+  border: 1.5px solid var(--vang-dong);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 22px rgba(44, 30, 22, 0.16);
+}
+
+.nhom-menu + .nhom-menu {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--vien-nhat);
+}
+
+.tieu-de-nhom {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--do-son);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.hop-menu a {
+  display: block;
+  text-decoration: none;
+  color: var(--chu-chinh);
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 0.93rem;
+}
+
+.hop-menu a:hover {
+  background-color: var(--nen-phu);
+  color: var(--do-son);
+  font-weight: 600;
+}
+
+/* Bản nền KTTX2 tạm ẩn thanh lọc radio (chưa kích hoạt chức năng lọc); KTTX3 sẽ mở lại trong effects.css */
+.bo-loc-mien {
+  display: none;
+}
+
+/* Giấu chấm tròn mặc định của <input type="radio"> nhưng vẫn giữ trạng thái :checked để CSS bắt sự kiện */
+.radio-an {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- LƯỚI 2 CỘT: BẢN ĐỒ (TRÁI) & KHUNG XEM TRƯỚC (PHẢI) ---------- */
+.luoi-noi-dung {
+  display: grid;
+  grid-template-columns: 45% 1fr; /* Cột bản đồ 45%, cột ảnh xem trước 55% */
+  gap: 36px;
+  align-items: start;
+}
+
+/* Cột trái: Bản đồ đặt thoáng trực tiếp trên nền kem */
+.cot-bando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#bando-vietnam {
+  width: 100%;
+  max-height: clamp(480px, 68vh, 650px); /* Co giãn theo chiều cao màn hình: gọn trên laptop trường, to rõ trên màn hình lớn */
+  height: auto;
+  display: block;
+}
+
+/* Tô màu phân biệt 6 tỉnh trọng điểm (.tinh) và 28 tỉnh nền (.tinh-cho) */
+.tinh {
+  fill: var(--tinh-co-disan);
+  cursor: pointer;
+}
+
+/* Tỉnh giữ nguyên (1 path): viền ngoài màu kem */
+.tinh.don {
+  stroke: var(--nen-chinh);
+  stroke-width: 0.8;
+}
+
+/* Cụm tỉnh sáp nhập: đặt nét viền path trùng màu nền để che hoàn toàn đường ranh giới cũ bên trong */
+.tinh.cum {
+  stroke: var(--tinh-co-disan);
+  stroke-width: 0.4;
+}
+
+.tinh-cho {
+  fill: var(--tinh-nen);
+  cursor: default;
+}
+
+.tinh-cho.don {
+  stroke: var(--nen-chinh);
+  stroke-width: 0.8;
+}
+
+.tinh-cho.cum {
+  stroke: var(--tinh-nen);
+  stroke-width: 0.4;
+}
+
+/* Lớp viền ngoài dùng chung cho 23 cụm sáp nhập (pointer-events: none để không cản chuột) */
+.lop-vien {
+  fill: none;
+  stroke: var(--nen-chinh);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Hai quần đảo Hoàng Sa và Trường Sa */
+.quan-dao {
+  cursor: default;
+}
+
+/* Vùng đệm chữ nhật tàng hình giúp rê chuột trúng cả cụm đảo nhỏ lẫn tên chữ */
+.vung-bam-dao {
+  fill: transparent;
+  stroke: none;
+}
+
+.quan-dao circle {
+  fill: var(--vang-dong);
+  stroke: var(--nen-chinh);
+  stroke-width: 0.6;
+}
+
+.quan-dao text {
+  fill: var(--chu-chinh);
+  font-size: 20px; /* Tăng cỡ chữ để đọc rõ tên Hoàng Sa – Trường Sa trên bản đồ */
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Chú thích màu bản đồ nhỏ gọn dưới chân SVG */
+.chu-thich-bando {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--chu-mo);
+  flex-wrap: wrap;
+}
+
+.muc-chu-thich {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.o-mau {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid #CBB9A4;
+}
+
+.o-mau.co-disan {
+  background-color: var(--tinh-co-disan);
+}
+
+.o-mau.chua-cap-nhat {
+  background-color: var(--tinh-nen);
+}
+
+/* ---------- CỘT PHẢI: KHUNG XEM TRƯỚC ---------- */
+.khung-xem-truoc {
+  background-color: #FFFFFF;
+  border: 1px solid var(--vien-nhat);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(44, 30, 22, 0.06);
+}
+
+.the-anh {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* KTTX2: Ẩn sẵn các thẻ xem trước phụ (6 tỉnh, 2 quần đảo) & khung thông báo để trang không bị kéo dài */
+.the-anh:not(.mac-dinh),
+.thong-bao-cho {
+  display: none;
+}
+
+/* Khóa khung ảnh & slideshow theo đúng tỉ lệ 16:9 chuẩn màn hình rộng */
+.khung-slide,
+.khung-anh-cho {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--nen-phu);
+  border: 1px solid var(--vien-nhat);
+}
+
+/* Ảnh slideshow & ảnh đại diện tỉnh lấp đầy khít khung 16:9, không dư viền */
+.khung-slide img,
+.khung-anh-cho img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* KTTX2: Chỉ hiển thị ảnh đầu tiên của slideshow, ẩn các ảnh sau */
+.slide-item:not(:first-child) {
+  display: none;
+}
+
+/* Khung giữ chỗ tạm khi chưa chèn file ảnh thật */
+.anh-tam {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #F5ECDF 0%, #E7D6BE 100%);
+  color: var(--chu-chinh);
+}
+
+.anh-tam.mau-trung {
+  background: linear-gradient(135deg, #F3E4D7 0%, #DFC3AE 100%);
+}
+
+.anh-tam.mau-nam {
+  background: linear-gradient(135deg, #EFE9D6 0%, #D9CFAC 100%);
+}
+
+.anh-tam.mau-bien {
+  background: linear-gradient(135deg, #E5F0F5 0%, #C6DCE8 100%);
+}
+
+.anh-tam strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  color: var(--do-son);
+  margin-bottom: 4px;
+}
+
+.anh-tam span {
+  font-size: 0.88rem;
+  color: var(--chu-mo);
+}
+
+/* Thẻ nhãn phân loại miền / biển đảo */
+.nhan-mien {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--nen-phu);
+  color: var(--do-son);
+  border: 1px solid var(--vang-dong);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.the-anh h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  color: var(--do-son);
+}
+
+.the-anh p {
+  font-size: 0.95rem;
+  color: var(--chu-chinh);
+}
+
+.goi-y-disan {
+  font-size: 0.88rem;
+  color: var(--chu-mo);
+  padding-top: 6px;
+  border-top: 1px dashed var(--vien-nhat);
+}
+
+/* ---------- TRANG TRUNG GIAN TỈNH (TẦNG 2) ---------- */
+/* Thanh đường dẫn (Breadcrumb) + nút quay lại bản đồ */
+.duong-dan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--vien-nhat);
+  font-size: 0.96rem;
+  color: var(--chu-mo);
+}
+
+.duong-dan a {
+  color: var(--do-son);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.duong-dan a:hover {
+  text-decoration: underline;
+}
+
+.duong-dan a.nut-quay-lai:hover {
+  text-decoration: none;
+}
+
+/* Nút quay lại đồng bộ kích thước lớn, rõ chữ và mũi tên mập căn giữa hàng */
+.nut-quay-lai {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--nen-phu);
+  color: var(--do-son);
+  border: 1.5px solid var(--vang-dong);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.nut-quay-lai::before {
+  content: "";
+  width: 1.35em;
+  height: 0.85em;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16' fill='none' stroke='%239E2A2B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8H3M9.5 2.5L3 8l6.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Khối giới thiệu chung về văn hóa & địa giới tỉnh */
+.gioi-thieu-tinh {
+  background-color: #FFFFFF;
+  border: 1px solid var(--vien-nhat);
+  border-left: 5px solid var(--do-son);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gioi-thieu-tinh h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--do-son);
+}
+
+.gioi-thieu-tinh p {
+  font-size: 0.96rem;
+  color: var(--chu-chinh);
+}
+
+/* Lưới 2 thẻ (Card) di sản tiêu biểu của tỉnh */
+.luoi-disan {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Toàn bộ thẻ <a> đóng vai trò Card bấm chọn di sản */
+.the-disan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--vien-nhat);
+  border-radius: 10px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--chu-chinh);
+  box-shadow: 0 4px 12px rgba(44, 30, 22, 0.05);
+}
+
+/* Nhãn phân loại di sản (UNESCO / Quốc gia đặc biệt / Phi vật thể...) */
+.nhan-disan {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--nen-phu);
+  color: var(--do-son);
+  border: 1px solid var(--vang-dong);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.the-disan h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--do-son);
+}
+
+.the-disan p {
+  font-size: 0.93rem;
+  color: var(--chu-mo);
+  flex: 1; /* Đẩy nút "Khám phá chi tiết" thẳng hàng ở đáy 2 thẻ */
+}
+
+.nut-xem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--do-son);
+  padding-top: 10px;
+  border-top: 1px dashed var(--vien-nhat);
+}
+
+.nut-xem::after {
+  content: "";
+  width: 1.35em;
+  height: 0.85em;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16' fill='none' stroke='%239E2A2B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h21M16.5 2.5L23 8l-6.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ---------- TRANG CHI TIẾT DI SẢN (TẦNG 3 — mau-disan.html) ---------- */
+.chi-tiet-disan {
+  max-width: 980px; /* Giữ độ rộng dòng chữ vừa tầm mắt đọc khi .khung-chinh mở rộng tới 1440px */
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border: 1px solid var(--vien-nhat);
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 14px rgba(44, 30, 22, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dau-disan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dau-disan h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  color: var(--do-son);
+}
+
+.phan-muc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phan-muc h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: var(--do-son);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--nen-phu);
+}
+
+.phan-muc p {
+  font-size: 0.98rem;
+  color: var(--chu-chinh);
+  text-align: justify;
+}
+
+/* Chia 2 cột ở phần mở đầu Tầng 3: Tổng quan (trái) + Thông tin nhanh (phải) */
+.luoi-tong-quan {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.khung-thong-tin-nhanh {
+  background-color: var(--nen-chinh);
+  border: 1px solid var(--vang-dong);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.khung-thong-tin-nhanh h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  color: var(--do-son);
+  margin-bottom: 10px;
+}
+
+.khung-thong-tin-nhanh .bang-thong-tin {
+  font-size: 0.88rem;
+  background-color: #FFFFFF;
+}
+
+.khung-thong-tin-nhanh .bang-thong-tin th,
+.khung-thong-tin-nhanh .bang-thong-tin td {
+  padding: 8px 10px;
+}
+
+.khung-thong-tin-nhanh .bang-thong-tin th {
+  width: 38%;
+}
+
+/* Hộp trích dẫn điểm nhấn (<blockquote>) tạo nhịp nghỉ mắt giữa bài */
+.trich-dan-disan {
+  background-color: var(--nen-phu);
+  border-left: 5px solid var(--vang-dong);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  font-size: 0.97rem;
+  font-style: italic;
+  color: var(--chu-chinh);
+}
+
+.trich-dan-disan strong {
+  color: var(--do-son);
+  font-style: normal;
+}
+
+/* Danh sách nét đặc sắc (<ul>) */
+.danh-sach-dac-sac {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.danh-sach-dac-sac li::marker {
+  color: var(--do-son);
+}
+
+/* Bảng thông tin nhanh (<table>) */
+.bang-thong-tin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.bang-thong-tin th,
+.bang-thong-tin td {
+  border: 1px solid var(--vien-nhat);
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bang-thong-tin th {
+  width: 30%;
+  background-color: var(--nen-phu);
+  color: var(--chu-chinh);
+  font-weight: 700;
+}
+
+/* Thư viện 3 ảnh minh họa (<figure> & <figcaption>) */
+.thu-vien-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Hộp gợi ý trải nghiệm & lưu ý tham quan ở cuối bài */
+.goi-y-tham-quan {
+  background-color: var(--nen-chinh);
+  border: 1px dashed var(--vang-dong);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.khung-figure {
+  background-color: var(--nen-chinh);
+  border: 1px solid var(--vien-nhat);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.khung-figure figcaption {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--chu-mo);
+  text-align: center;
+}
+
+/* Cụm nút điều hướng cuối trang Tầng 3 */
+.dieu-huong-disan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px dashed var(--vien-nhat);
+}
+
+.dieu-huong-disan a {
+  text-decoration: none;
+}
+
+.dieu-huong-disan .nut-quay-lai {
+  color: var(--do-son);
+}
+
+.nut-tiep-theo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--do-son);
+  color: var(--nen-chinh);
+  border: 1.5px solid var(--do-son);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.nut-tiep-theo::after {
+  content: "";
+  width: 1.35em;
+  height: 0.85em;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16' fill='none' stroke='%23FAF6F0' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h21M16.5 2.5L23 8l-6.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ---------- FOOTER CHUẨN HÓA (DÙNG CHUNG 19 TRANG) ---------- */
+.chan-trang {
+  background-color: var(--chu-chinh);
+  color: #EADFCF;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.85rem;
+  border-top: 3px solid var(--vang-dong);
+}
+
+.chan-trang p + p {
+  margin-top: 3px;
+  color: #C7B8A5;
+  font-size: 0.8rem;
+}
+
+.chan-trang a {
+  color: #F4C95D;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chan-trang a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- RESPONSIVE: TỰ XẾP 1 CỘT TRÊN ĐIỆN THOẠI / MÀN HÌNH NHỎ ---------- */
+@media (max-width: 900px) {
+  .khung-chinh {
+    width: 100%;
+    padding: 16px;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+  }
+
+  .luoi-noi-dung,
+  .luoi-disan,
+  .luoi-tong-quan,
+  .thu-vien-anh {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .chi-tiet-disan {
+    padding: 18px 16px;
+  }
+
+  .bang-thong-tin th {
+    width: 40%;
+  }
+
+  #bando-vietnam {
+    max-height: 440px;
+  }
+}

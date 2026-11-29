@@ -1,0 +1,337 @@
+/* ---------- 1. HIỆU ỨNG HOVER / FOCUS TRÊN BẢN ĐỒ SVG ---------- */
+.tinh {
+  /* transform-box: fill-box + transform-origin: center giúp tỉnh phóng to ngay tại tâm, không bị bay lệch góc SVG */
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease, fill 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+}
+
+/* Phóng to + tô đỏ son + đổ bóng khi rê chuột lên bản đồ hoặc rê vào tên tỉnh trong menu trái */
+.tinh:hover,
+.tinh:focus-within,
+.khung-chinh:has(.hop-menu a[href="hanoi.html"]:hover) #tinh-hanoi,
+.khung-chinh:has(.hop-menu a[href="quangninh.html"]:hover) #tinh-quangninh,
+.khung-chinh:has(.hop-menu a[href="hue.html"]:hover) #tinh-hue,
+.khung-chinh:has(.hop-menu a[href="danang.html"]:hover) #tinh-danang,
+.khung-chinh:has(.hop-menu a[href="tphcm.html"]:hover) #tinh-tphcm,
+.khung-chinh:has(.hop-menu a[href="dongthap.html"]:hover) #tinh-dongthap {
+  fill: var(--do-son);
+  transform: scale(1.1); /* Giữ tỉ lệ 1.1 vừa phải */
+  filter: drop-shadow(0 4px 8px rgba(44, 30, 22, 0.35));
+}
+
+/* Đồng bộ nét viền trong của 3 cụm sáp nhập sang đỏ son khi hover để giữ liền 1 khối */
+.tinh.cum:hover,
+.tinh.cum:focus-within,
+.khung-chinh:has(.hop-menu a[href="danang.html"]:hover) #tinh-danang,
+.khung-chinh:has(.hop-menu a[href="tphcm.html"]:hover) #tinh-tphcm,
+.khung-chinh:has(.hop-menu a[href="dongthap.html"]:hover) #tinh-dongthap {
+  stroke: var(--do-son);
+}
+
+/* 28 tỉnh nền chỉ đổi màu trầm nhẹ khi lia chuột, không phóng to để phân biệt với 6 tỉnh chính */
+.tinh-cho {
+  transition: fill 0.2s ease, opacity 0.25s ease;
+}
+
+.tinh-cho:hover {
+  fill: var(--tinh-nen-hover);
+}
+
+.tinh-cho.cum:hover {
+  stroke: var(--tinh-nen-hover);
+}
+
+/* Hiệu ứng phóng nhẹ + đổi màu đỏ son khi rê vào quần đảo Hoàng Sa hoặc Trường Sa */
+.quan-dao {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.quan-dao:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 3px 6px rgba(44, 30, 22, 0.25));
+}
+
+.quan-dao:hover circle,
+.quan-dao:hover text {
+  fill: var(--do-son);
+}
+
+/* ---------- 2. BỘ LỌC 3 MIỀN BẰNG <input type="radio"> ---------- */
+/* Mở hiển thị thanh lọc 3 miền (bản KTTX2 đang để display: none) */
+.bo-loc-mien {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nhan-loc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--chu-mo);
+  margin-right: 2px;
+}
+
+.nut-loc {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vien-nhat);
+  background-color: #FFFFFF;
+  color: var(--chu-chinh);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nut-loc:hover {
+  border-color: var(--vang-dong);
+  background-color: var(--nen-phu);
+}
+
+/* Dùng :has(#id:checked) để tô màu đỏ son cho đúng nút lọc đang được bấm chọn */
+.khung-chinh:has(#loc-tatca:checked) label[for="loc-tatca"],
+.khung-chinh:has(#loc-bac:checked) label[for="loc-bac"],
+.khung-chinh:has(#loc-trung:checked) label[for="loc-trung"],
+.khung-chinh:has(#loc-nam:checked) label[for="loc-nam"] {
+  background-color: var(--do-son);
+  color: var(--nen-chinh);
+  border-color: var(--do-son);
+}
+
+/* Làm mờ (opacity: 0.28) các tỉnh trên bản đồ và mục trong menu không thuộc miền đang lọc */
+.khung-chinh:has(#loc-bac:checked) .mien-trung,
+.khung-chinh:has(#loc-bac:checked) .mien-nam,
+.khung-chinh:has(#loc-trung:checked) .mien-bac,
+.khung-chinh:has(#loc-trung:checked) .mien-nam,
+.khung-chinh:has(#loc-nam:checked) .mien-bac,
+.khung-chinh:has(#loc-nam:checked) .mien-trung {
+  opacity: 0.28;
+}
+
+/* ---------- 3. CHUYỂN KHUNG XEM TRƯỚC MƯỢT BẰNG :has() + opacity ---------- */
+.khung-xem-truoc {
+  position: relative; /* Làm gốc tọa độ để các thẻ phụ xếp chồng khít lên thẻ mặc định */
+}
+
+/* Thẻ mặc định giữ position: relative để tạo chiều cao chuẩn cho cả hộp, tránh bị nhảy giật khi đổi thẻ */
+.the-anh.mac-dinh {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.28s ease;
+}
+
+/* Xếp chồng 6 thẻ tỉnh, 2 thẻ quần đảo và 1 khung thông báo lên cùng vị trí, ẩn bằng opacity: 0 để transition mượt */
+.the-anh:not(.mac-dinh),
+.thong-bao-cho {
+  display: flex;
+  position: absolute;
+  inset: 18px;
+  background-color: #FFFFFF;
+  opacity: 0;
+  pointer-events: none; /* Không chặn thao tác chuột khi đang ẩn */
+  transition: opacity 0.28s ease;
+}
+
+.thong-bao-cho {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  background-color: var(--nen-phu);
+  border: 2px dashed var(--vang-dong);
+  border-radius: 8px;
+  gap: 8px;
+}
+
+.thong-bao-cho h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--do-son);
+  font-size: 1.3rem;
+}
+
+.thong-bao-cho p {
+  max-width: 380px;
+  color: var(--chu-chinh);
+  font-size: 0.95rem;
+}
+
+/* Khi lia chuột vào bất kỳ tỉnh, quần đảo hoặc link tỉnh trong menu -> làm mờ thẻ slideshow mặc định (trừ link giới thiệu) */
+.khung-chinh:has(.tinh:hover, .tinh:focus-within, .tinh-cho:hover, .quan-dao:hover, .hop-menu a:not([href="gioi-thieu.html"]):hover) .the-anh.mac-dinh {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Dựa vào đường dẫn href của từng tỉnh (dùng chung cho cả bản đồ lẫn menu) để hiện đúng thẻ xem trước */
+.khung-chinh:has(a[href="hanoi.html"]:hover, a[href="hanoi.html"]:focus-within) #anh-hanoi,
+.khung-chinh:has(a[href="quangninh.html"]:hover, a[href="quangninh.html"]:focus-within) #anh-quangninh,
+.khung-chinh:has(a[href="hue.html"]:hover, a[href="hue.html"]:focus-within) #anh-hue,
+.khung-chinh:has(a[href="danang.html"]:hover, a[href="danang.html"]:focus-within) #anh-danang,
+.khung-chinh:has(a[href="tphcm.html"]:hover, a[href="tphcm.html"]:focus-within) #anh-tphcm,
+.khung-chinh:has(a[href="dongthap.html"]:hover, a[href="dongthap.html"]:focus-within) #anh-dongthap,
+.khung-chinh:has(#quan-dao-hoangsa:hover) #anh-hoangsa,
+.khung-chinh:has(#quan-dao-truongsa:hover) #anh-truongsa {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Khi lia chuột vào bất kỳ tỉnh nào trong 28 tỉnh nền (.tinh-cho) -> hiện thông báo chung */
+.khung-chinh:has(.tinh-cho:hover) #thong-bao-chua-co {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 4. SLIDESHOW MẶC ĐỊNH 8 ẢNH BẰNG @keyframes ---------- */
+/* Ghi đè cả .slide-item:not(:first-child) trong layout.css để mở lại toàn bộ 8 slide tràn khít khung */
+.khung-slide .slide-item,
+.slide-item:not(:first-child) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: doiSlide 24s infinite; /* 8 ảnh x 3 giây = vòng lặp 24 giây */
+}
+
+/* Chia thời gian trễ cách đều 3 giây (lệch -0.6s để ngay khi mở trang, Slide 1 đã hiện rõ 100%) */
+.slide-item:nth-child(1) { animation-delay: -0.6s; }
+.slide-item:nth-child(2) { animation-delay: 2.4s; }
+.slide-item:nth-child(3) { animation-delay: 5.4s; }
+.slide-item:nth-child(4) { animation-delay: 8.4s; }
+.slide-item:nth-child(5) { animation-delay: 11.4s; }
+.slide-item:nth-child(6) { animation-delay: 14.4s; }
+.slide-item:nth-child(7) { animation-delay: 17.4s; }
+.slide-item:nth-child(8) { animation-delay: 20.4s; }
+
+/* Mỗi ảnh hiện rõ trong 12.5% chu kỳ (3 giây) rồi mờ dần chuyển gối đầu sang ảnh kế tiếp */
+@keyframes doiSlide {
+  0%     { opacity: 0; }
+  2.5%   { opacity: 1; }
+  12.5%  { opacity: 1; }
+  15.0%  { opacity: 0; }
+  100%   { opacity: 0; }
+}
+
+/* ---------- 5. ĐỔ BÓNG & CHUYỂN ĐỘNG NHẸ CHO MENU ---------- */
+.nut-menu {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nut-menu::after {
+  transition: transform 0.22s ease;
+}
+
+/* Xoay mũi tên tam giác 180 độ (▾ -> ▴) và mở hộp menu mượt khi <details> ở trạng thái [open] */
+.menu-nhanh[open] .nut-menu::after {
+  transform: rotate(180deg);
+}
+
+.menu-nhanh[open] .hop-menu {
+  animation: moMenu 0.2s ease;
+}
+
+@keyframes moMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nut-menu:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(44, 30, 22, 0.12);
+}
+
+.hop-menu a {
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.hop-menu a:hover {
+  padding-left: 12px;
+}
+
+/* ---------- 6. HIỆU ỨNG CARD DI SẢN Ở TRANG TỈNH (TẦNG 2) ---------- */
+/* Tạo chuyển động nhấc nhẹ + đổ bóng + phóng nhẹ ảnh khi lia vào thẻ di sản */
+.the-disan {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.the-disan:hover {
+  transform: translateY(-4px);
+  border-color: var(--vang-dong);
+  box-shadow: 0 10px 24px rgba(44, 30, 22, 0.12);
+}
+
+.the-disan .khung-anh-cho img,
+.the-disan .anh-tam {
+  transition: transform 0.35s ease;
+}
+
+.the-disan:hover .khung-anh-cho img,
+.the-disan:hover .anh-tam {
+  transform: scale(1.04);
+}
+
+.nut-xem,
+.nut-quay-lai {
+  transition: color 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.the-disan:hover .nut-xem {
+  padding-left: 6px;
+}
+
+.nut-quay-lai:hover {
+  background-color: #EADBC5;
+  text-decoration: none;
+}
+
+/* ---------- 7. HIỆU ỨNG TRANG CHI TIẾT DI SẢN (TẦNG 3) ---------- */
+.khung-figure {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.khung-figure:hover {
+  transform: translateY(-3px);
+  border-color: var(--vang-dong);
+  box-shadow: 0 8px 18px rgba(44, 30, 22, 0.1);
+}
+
+.khung-figure .khung-anh-cho img,
+.khung-figure .anh-tam {
+  transition: transform 0.35s ease;
+}
+
+.khung-figure:hover .khung-anh-cho img,
+.khung-figure:hover .anh-tam {
+  transform: scale(1.04);
+}
+
+.bang-thong-tin tr {
+  transition: background-color 0.2s ease;
+}
+
+.bang-thong-tin tr:hover td {
+  background-color: var(--nen-chinh);
+}
+
+.nut-tiep-theo {
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nut-tiep-theo:hover {
+  background-color: #7D1F20;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(158, 42, 43, 0.28);
+}

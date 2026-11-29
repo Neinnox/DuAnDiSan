@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP. Đà Nẵng — Bản đồ Di sản 3 Miền Việt Nam</title>
+  <link rel="stylesheet" href="layout.css">
+  <!-- Đợt KTTX2 (bản nền): comment dòng dưới lại. Đợt KTTX3 (nâng cấp): mở dòng dưới ra -->
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <!-- Header đồng bộ với trang chủ -->
+  <header class="dau-trang">
+    <h1>BẢN ĐỒ DI SẢN 3 MIỀN VIỆT NAM</h1>
+    <p class="phu-de">Khám phá 2 di sản tiêu biểu của TP. Đà Nẵng</p>
+  </header>
+
+  <main class="khung-chinh">
+    <!-- Thanh đường dẫn vị trí trang và nút quay lại bản đồ -->
+    <nav class="duong-dan" aria-label="Đường dẫn trang">
+      <div>
+        <a href="index.html">Trang chủ</a> &rsaquo; <strong>TP. Đà Nẵng</strong>
+      </div>
+      <a href="index.html" class="nut-quay-lai">Quay lại bản đồ</a>
+    </nav>
+
+    <!-- Phần giới thiệu ngắn về văn hóa và địa giới tỉnh/thành -->
+    <section class="gioi-thieu-tinh">
+      <span class="nhan-mien">Miền Trung</span>
+      <h2>TP. Đà Nẵng</h2>
+      <p>Hình thành từ việc hợp nhất TP. Đà Nẵng và tỉnh Quảng Nam cũ theo Nghị quyết 202/2025/QH15. Thành phố mới sở hữu dải di sản văn hóa thế giới liền mạch, kết nối thương cảng cổ sầm uất với thánh địa đền tháp Chăm Pa linh thiêng.</p>
+    </section>
+
+    <!-- Lưới 2 thẻ (Card) lớn để chọn 1 trong 2 di sản chi tiết -->
+    <section class="luoi-disan" aria-label="Danh sách di sản của TP. Đà Nẵng">
+      <a href="danang-disan1.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/danang/disan1.jpg" alt="Phố cổ Hội An">
+        </div>
+        <span class="nhan-disan">Di sản Văn hóa Thế giới UNESCO</span>
+        <h3>Phố cổ Hội An</h3>
+        <p>Đô thị thương cảng cổ bên sông Thu Bồn, nổi tiếng với những dãy nhà cổ mái ngói rêu phong và sự giao thoa văn hóa Việt – Hoa – Nhật.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+
+      <a href="danang-disan2.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/danang/disan2.jpg" alt="Thánh địa Mỹ Sơn">
+        </div>
+        <span class="nhan-disan">Di sản Văn hóa Thế giới UNESCO</span>
+        <h3>Thánh địa Mỹ Sơn</h3>
+        <p>Quần thể đền tháp gạch nung Chăm Pa ẩn mình trong thung lũng núi rừng, minh chứng rực rỡ cho nghệ thuật kiến trúc cổ miền Trung.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer chuẩn hóa dùng chung cho tất cả 19 trang HTML -->
+  <footer class="chan-trang">
+    <p>Dự án Tin học 12 &mdash; Bản đồ Di sản 3 Miền Việt Nam &bull; <a href="gioi-thieu.html">Giới thiệu dự án</a></p>
+    <p>Bản đồ 34 tỉnh/thành theo Nghị quyết 202/2025/QH15 &bull; Tư liệu tham khảo: UNESCO &amp; Cục Di sản Văn hóa</p>
+  </footer>
+</body>
+</html>

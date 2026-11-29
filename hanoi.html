@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP. Hà Nội — Bản đồ Di sản 3 Miền Việt Nam</title>
+  <link rel="stylesheet" href="layout.css">
+  <!-- Đợt KTTX2 (bản nền): comment dòng dưới lại. Đợt KTTX3 (nâng cấp): mở dòng dưới ra -->
+  <link rel="stylesheet" href="effects.css">
+</head>
+<body>
+  <!-- Header đồng bộ với trang chủ -->
+  <header class="dau-trang">
+    <h1>BẢN ĐỒ DI SẢN 3 MIỀN VIỆT NAM</h1>
+    <p class="phu-de">Khám phá 2 di sản tiêu biểu của TP. Hà Nội</p>
+  </header>
+
+  <main class="khung-chinh">
+    <!-- Thanh đường dẫn vị trí trang và nút quay lại bản đồ -->
+    <nav class="duong-dan" aria-label="Đường dẫn trang">
+      <div>
+        <a href="index.html">Trang chủ</a> &rsaquo; <strong>TP. Hà Nội</strong>
+      </div>
+      <a href="index.html" class="nut-quay-lai">Quay lại bản đồ</a>
+    </nav>
+
+    <!-- Phần giới thiệu ngắn về văn hóa và địa giới tỉnh/thành -->
+    <section class="gioi-thieu-tinh">
+      <span class="nhan-mien">Miền Bắc</span>
+      <h2>TP. Hà Nội</h2>
+      <p>Thủ đô ngàn năm văn hiến nằm ở trung tâm đồng bằng sông Hồng (đơn vị giữ nguyên địa giới theo Nghị quyết 202/2025/QH15). Hà Nội là nơi hội tụ, kết tinh những giá trị lịch sử triều đại phong kiến và truyền thống khoa bảng lâu đời của dân tộc Việt Nam.</p>
+    </section>
+
+    <!-- Lưới 2 thẻ (Card) lớn để chọn 1 trong 2 di sản chi tiết -->
+    <section class="luoi-disan" aria-label="Danh sách di sản của TP. Hà Nội">
+      <a href="hanoi-disan1.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/hanoi/disan1.jpg" alt="Hoàng thành Thăng Long">
+        </div>
+        <span class="nhan-disan">Di sản Văn hóa Thế giới UNESCO</span>
+        <h3>Hoàng thành Thăng Long</h3>
+        <p>Quần thể di tích trung tâm gắn với lịch sử kinh thành Thăng Long trải dài qua nhiều triều đại Lý, Trần, Lê và thời kỳ cận đại.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+
+      <a href="hanoi-disan2.html" class="the-disan">
+        <div class="khung-anh-cho">
+          <img src="images/hanoi/disan2.jpg" alt="Văn Miếu – Quốc Tử Giám">
+        </div>
+        <span class="nhan-disan">Di tích Quốc gia đặc biệt</span>
+        <h3>Văn Miếu – Quốc Tử Giám</h3>
+        <p>Trường đại học đầu tiên của Việt Nam với 82 bia Tiến sĩ bằng đá được UNESCO ghi danh là Di sản Tư liệu Thế giới.</p>
+        <span class="nut-xem">Khám phá chi tiết</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer chuẩn hóa dùng chung cho tất cả 19 trang HTML -->
+  <footer class="chan-trang">
+    <p>Dự án Tin học 12 &mdash; Bản đồ Di sản 3 Miền Việt Nam &bull; <a href="gioi-thieu.html">Giới thiệu dự án</a></p>
+    <p>Bản đồ 34 tỉnh/thành theo Nghị quyết 202/2025/QH15 &bull; Tư liệu tham khảo: UNESCO &amp; Cục Di sản Văn hóa</p>
+  </footer>
+</body>
+</html>

@@ -19,11 +19,16 @@
   --vien-nhat: #E2D5C3;       /* Đường kẻ phân cách nhẹ */
 }
 
-/* Reset lề mặc định của trình duyệt và tính kích thước cả viền (border-box) */
+/* Reset lề mặc định, tính kích thước cả viền và tắt khung xanh khi chạm trên điện thoại */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Flexbox dọc trên body giúp đẩy footer luôn nằm sát đáy trang + họa tiết nền chấm mờ ở 2 bên lề */
@@ -467,6 +472,7 @@ body {
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
+  user-select: none;
 }
 
 .nut-quay-lai::before {
@@ -762,6 +768,7 @@ body {
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
+  user-select: none;
 }
 
 .nut-tiep-theo::after {

@@ -39,6 +39,15 @@ img {
   border-bottom: 4px solid var(--vang);
 }
 
+.logo-banner {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--vang);
+  margin: 0 auto 8px;
+}
+
 .banner h1 {
   font-family: "Times New Roman", serif;
   font-size: 1.75rem;
